@@ -2,9 +2,10 @@ package com.example.mixin;
 
 import com.example.CleanVisualsClient;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.ItemInHandRenderer;
+import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
@@ -16,18 +17,18 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ItemInHandRenderer.class)
+@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class ItemInHandRendererMixin {
 
-    @Inject(method = "renderArmWithItem", at = @At("HEAD"))
-    private void adjustSwordPose(AbstractClientPlayer player, float partialTicks, float pitch, InteractionHand hand, float swingProgress, ItemStack stack, float equipProgress, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int combinedLight, CallbackInfo ci) {
-        if (CleanVisualsClient.presetIndex == 2 && stack.is(ItemTags.SWORDS)) {
+    @Inject(method = "submitArmWithItem", at = @At("HEAD"))
+    private void adjustSwordPose(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
+        if (CleanVisualsClient.presetIndex == 2 && itemStack.is(ItemTags.SWORDS)) {
             poseStack.translate(0.06F, -0.09F, -0.05F);
             poseStack.scale(0.82F, 0.82F, 0.82F);
         }
     }
 
-    @ModifyVariable(method = "renderArmWithItem", at = @At("HEAD"), argsOnly = true)
+    @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true)
     private ItemStack swapSwordTexture(ItemStack original) {
         if (CleanVisualsClient.presetIndex > 0 && original.is(ItemTags.SWORDS)) {
             ItemStack visualCopy = original.copy();
