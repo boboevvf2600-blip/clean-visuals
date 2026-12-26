@@ -5,8 +5,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.ItemStack;
 
 public class CleanVisualsClient implements ClientModInitializer {
     public static int presetIndex = 0;
@@ -36,6 +39,22 @@ public class CleanVisualsClient implements ClientModInitializer {
                     client.player.sendOverlayMessage(
                         Component.literal("§6[Visuals 26.3] §fРежим: " + modeName)
                     );
+                }
+            }
+
+            if (client.player != null) {
+                ItemStack held = client.player.getMainHandItem();
+                if (held.is(ItemTags.SWORDS)) {
+                    if (presetIndex == 1) {
+                        held.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("clean-visuals", "neon_sword"));
+                    } else if (presetIndex == 2) {
+                        held.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("clean-visuals", "katana_sword"));
+                    } else {
+                        Identifier defaultModel = held.getItem().components().get(DataComponents.ITEM_MODEL);
+                        if (defaultModel != null) {
+                            held.set(DataComponents.ITEM_MODEL, defaultModel);
+                        }
+                    }
                 }
             }
         });
