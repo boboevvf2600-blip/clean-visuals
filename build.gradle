@@ -12,12 +12,12 @@ repositories {
 }
 
 loom {
-	splitEnvironmentSourceSets()
+	
 
 	mods {
 		"clean-visuals" {
 			sourceSet sourceSets.main
-			sourceSet sourceSets.client
+			
 		}
 	}
 }
