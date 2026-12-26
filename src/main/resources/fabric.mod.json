@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "clean-visuals",
+  "version": "1.0.0",
+  "name": "Clean Visuals 26.3",
+  "description": "Легитные визуалы неба и мечей без читов",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.example.cleanvisuals.CleanVisualsClient"
+    ]
+  },
+  "mixins": [
+    "clean-visuals.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
