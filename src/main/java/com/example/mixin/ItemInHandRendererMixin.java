@@ -1,12 +1,12 @@
-package com.example.cleanvisuals.mixin;
+package com.example.mixin;
 
-import com.example.cleanvisuals.CleanVisualsClient;
+import com.example.CleanVisualsClient;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +32,7 @@ public class ItemInHandRendererMixin {
         if (CleanVisualsClient.presetIndex > 0 && original.is(ItemTags.SWORDS)) {
             ItemStack visualCopy = original.copy();
             String modelName = (CleanVisualsClient.presetIndex == 1) ? "neon_sword" : "katana_sword";
-            visualCopy.set(DataComponents.ITEM_MODEL, ResourceLocation.fromNamespaceAndPath("clean-visuals", modelName));
+            visualCopy.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath("clean-visuals", modelName));
             return visualCopy;
         }
         return original;
