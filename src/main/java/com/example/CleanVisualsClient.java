@@ -3,26 +3,26 @@ package com.example;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.KeyMapping;
-import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
 public class CleanVisualsClient implements ClientModInitializer {
     public static int presetIndex = 0;
-    private static KeyMapping switchVisualsKey;
+    private static KeyBinding switchVisualsKey;
 
     @Override
     public void onInitializeClient() {
-        switchVisualsKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        switchVisualsKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
             "key.cleanvisuals.switch",
-            InputConstants.Type.KEYSYM,
+            InputUtil.Type.KEYSYM,
             GLFW.GLFW_KEY_V,
             "category.cleanvisuals.main"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (switchVisualsKey.consumeClick()) {
+            while (switchVisualsKey.wasPressed()) {
                 presetIndex = (presetIndex + 1) % 3;
                 if (client.player != null) {
                     String modeName = switch (presetIndex) {
@@ -30,8 +30,8 @@ public class CleanVisualsClient implements ClientModInitializer {
                         case 2 -> "§bКомпактный меч + Скин #2";
                         default -> "§7Стандартный Minecraft";
                     };
-                    client.player.displayClientMessage(
-                        Component.literal("§6[Visuals 26.3] §fРежим: " + modeName),
+                    client.player.sendMessage(
+                        Text.literal("§6[Visuals 26.3] §fРежим: " + modeName),
                         true
                     );
                 }
