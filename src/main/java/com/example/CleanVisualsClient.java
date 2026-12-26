@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class CleanVisualsClient implements ClientModInitializer {
     public static int presetIndex = 0;
@@ -19,10 +18,9 @@ public class CleanVisualsClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath("clean-visuals", "main")
         );
 
-        switchVisualsKey = KeyMappingHelper.registerKeyBinding(new KeyMapping(
+        switchVisualsKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.cleanvisuals.switch",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_V,
+            InputConstants.KEY_V,
             category
         ));
 
@@ -35,9 +33,8 @@ public class CleanVisualsClient implements ClientModInitializer {
                         case 2 -> "§bКомпактный меч + Скин #2";
                         default -> "§7Стандартный Minecraft";
                     };
-                    client.player.displayClientMessage(
-                        Component.literal("§6[Visuals 26.3] §fРежим: " + modeName),
-                        true
+                    client.player.sendOverlayMessage(
+                        Component.literal("§6[Visuals 26.3] §fРежим: " + modeName)
                     );
                 }
             }
