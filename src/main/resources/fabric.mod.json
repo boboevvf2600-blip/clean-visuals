@@ -7,7 +7,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.example.cleanvisuals.CleanVisualsClient"
+      "com.example.CleanVisualsClient"
     ]
   },
   "mixins": [
